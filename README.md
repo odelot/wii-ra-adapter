@@ -98,7 +98,7 @@ The full path from a stock Wii to achievements popping on screen. **On a Wii U**
 - An **original Wii (RVL-001)** or a **Wii U** (in Wii mode, see [Wii U (vWii)](#wii-u-vwii)). The Wii Family Edition (RVL-101) has USB ports too but has not been tested yet.
 - An SD card for the Wii.
 - An **ESP32-S3 dev board with 8 MB octal PSRAM and native USB**, e.g. ESP32-S3-DevKitC-1 N8R8 or N16R8 (see [Hardware](#hardware)).
-- A **USB cable** from the board's `USB` connector to a Wii USB port (USB-A to USB-C for the DevKitC).
+- 2 **USB cables** from the board's `USB` connectors to 2 Wii USB ports (USB-A to USB-C for the DevKitC).
 - A [RetroAchievements](https://retroachievements.org) account.
 - A **2.4 GHz Wi-Fi network** (the ESP32 does not support 5 GHz-only networks).
 
@@ -106,7 +106,7 @@ The full path from a stock Wii to achievements popping on screen. **On a Wii U**
 
 1. Download the package for your console from the [Releases](../../releases) section and open `firmware/esp32-s3-devkit-usb-psram120/` (the 120 MHz build). The firmware is the same in both packages.
 2. Install [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/installation.html) (already present if you use the Arduino IDE or ESP-IDF).
-3. Connect the board to your computer and identify its COM port (e.g. `COM11` on Windows, `/dev/ttyACM0` on Linux).
+3. Connect the board to your computer and identify its COM port (e.g. `COM11` on Windows, `/dev/ttyACM0` on Linux, `ls /dev/cu.*` on Mac OSX etc).
 4. From the folder with the three `.bin` files, run (adjust the port):
 
 ```
@@ -151,7 +151,7 @@ If you followed step 3.2, the bundled **WiiFlow Lite** and **Nintendont** builds
 
 ### 5. Turn the adapter on for the first time
 
-1. With the Wii turned **off**, connect the board's **`USB`** connector to one of the Wii's USB ports. The same cable powers the board. Leave the memory card slots empty.
+1. With the Wii turned **off**, connect the board's **`USB`** connectors to the two Wii's USB ports. The one port provides data and one cable powers the board. Leave the memory card slots empty.
 2. Turn on the Wii.
 3. On your phone or tablet, open the Wi-Fi settings and connect to the network **`WII_RA_ADAPTER`** (password: **`12345678`**).
 4. A configuration portal opens automatically (if it doesn't, browse to `http://192.168.1.1`). There:
@@ -219,6 +219,8 @@ If `d2x-v999-usb` is not in the list, exit with **B** and check that the SD card
 **4. Then continue with the normal guide**, from [step 5](#5-turn-the-adapter-on-for-the-first-time). The loaders are already on the SD card from step 3. The adapter goes in **any of the Wii U's USB ports**, front or back.
 
 **Things that are different on the Wii U:**
+
+- **Additional USB Ports** The Wii U has four USB ports (2 Front and 2 Rear). For Nintendont any ports can be used but for Wiiflow only the Rear USB ports can be used otherwise you'll get an adapter not detected error message.
 
 - **Controllers.** The Wii U GamePad cannot be used as a controller for Wii software. In Wii mode it only shows the picture, and pressing its buttons gives you an error message. Use a **Wii Remote** for WiiFlow and Wii games. For GameCube games in Nintendont, use a Bluetooth controller: a **Wii Remote with a Classic Controller (Pro)** or a **Wii U Pro Controller**. The Wii U has no GameCube controller ports. Nintendont also supports some USB GameCube controller adapters, but none have been tested alongside the RA adapter, which also uses USB.
 - **Discs.** The Wii U drive reads Wii discs, but not GameCube discs. Play GameCube games from the SD card or a USB drive in Nintendont.

@@ -251,10 +251,12 @@
 
     const isUnl = a => a.st===2;
     const isBeat = a => a.ty===TY_PROG || a.ty===TY_WIN;
+    const isMiss = a => a.ty===TY_MISS;
     const FILTERS = [
       ['all',       'All',        a => true],
       ['unlocked',  'Unlocked',   a => isUnl(a)],
       ['beaten',    'Beaten',     a => isBeat(a)],
+      ['missable',  'Missable',   a => isMiss(a)],
       ['challenge', 'Challenges', a => a.cat==='challenge'],
       ['progress',  'In progress',a => a.cat==='progress' || (a.pct>0 && a.pct<100 && !isUnl(a))],
       ['locked',    'Locked',     a => !isUnl(a)],
